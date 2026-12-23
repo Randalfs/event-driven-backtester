@@ -13,12 +13,10 @@ The loop:
 None of that is strategy — it's the harness. Bring your own signals,
 your own candle provider, and your own strategy function.
 
-Original of this module ran on a live crypto-futures signal scanner in
-production. The strategy body and the specific parameters are the alpha
-and stay private; the loop, the slot rotation, the cooldown logic, and
-the metrics output are what's here. This module is what you'd extract if
-you wanted to give someone else the same testing rig without giving them
-the edge.
+The original of this module was part of a crypto futures scanner I ran in
+2026, almost always with simulated money. None of its strategies did
+better than luck, so I closed it. They stay private; the loop, the slot
+rotation, the cooldown logic, and the metrics output are what's here.
 """
 from __future__ import annotations
 

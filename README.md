@@ -8,11 +8,13 @@ Pure standard library. No pandas, no numpy, no framework — a single file you d
 
 **Is:** the plumbing you need if you want to replay a stream of scored signals through a portfolio-sized simulation with realistic slot / cooldown / dedup constraints, and get back a per-trade log plus win rate, PF, exit-reason breakdown.
 
-**Is not:** a strategy. A data source. A charting layer. A live executor. The point of extracting the harness from the alpha is that you can share the harness without sharing the strategy — and the same harness runs behind any strategy that fits the `Strategy` callable signature.
+**Is not:** a strategy. A data source. A charting layer. A live executor. The point of separating the harness from the strategy is that you can share one without the other, and the same harness runs behind any strategy that fits the `Strategy` callable signature.
 
 ## Why this exists
 
-The original of this module ran on a live crypto-futures signal scanner in production. When I wanted to tune the strategy, I needed to replay a few weeks of historical signals through the same slot / cooldown / dedup rules the live system used, then diff the metrics across parameter grids. The bit that survived the extraction is the plumbing: the chronological cycle bucket loop, the slot rotation, the per-symbol cooldown, the sorted-by-score prioritisation, the fee model, the exit-reason tally. The strategy body itself is my alpha and stays private.
+The original of this module was part of a crypto futures scanner I ran between March and December 2026, with a break in the middle and almost always with simulated money. When I wanted to tune a strategy, I needed to replay a few weeks of past signals through the same slot / cooldown / dedup rules the scanner used, then compare the metrics across parameter grids. The bit that survived the extraction is the plumbing: the chronological cycle bucket loop, the slot rotation, the per-symbol cooldown, the sorted-by-score prioritisation, the fee model, the exit-reason tally.
+
+None of the scanner's strategies did better than luck, so I closed it in December 2026. They stay private, and this harness does not depend on them.
 
 The design constraints that shaped this repo:
 

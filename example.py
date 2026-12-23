@@ -39,7 +39,7 @@ for i in range(200):
 # ---------------------------------------------------------------------------
 def synthetic_candles(sym: str, start_ts: float, duration_min: int) -> list[Candle]:
     """Random walk starting at price ~1.0, drift ~0, per-minute vol 0.4%."""
-    rng = random.Random(hash((sym, int(start_ts))) & 0xFFFF_FFFF)
+    rng = random.Random(f"{sym}:{int(start_ts)}")  # a text seed gives the same candles on every run
     price = 1.0 + rng.random() * 0.5
     out: list[Candle] = []
     for i in range(duration_min):
